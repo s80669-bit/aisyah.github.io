@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Siti Aisyah | Student Landing Page</title>
 
-  <!-- Google Font -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
 
   <style>
@@ -75,12 +74,30 @@
       color: var(--text-secondary);
     }
 
+    /* Button Styling */
+    .btn-timer {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 18px;
+      background-color: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn-timer:hover {
+      background-color: #a01d68;
+      transform: translateY(-2px);
+    }
+
     /* Card Sizes (Desktop) */
     .profile {
       grid-column: span 5;
       grid-row: span 2;
-
-      /* Background Image */
       background-image: url("bg.jpg");
       background-size: cover;
       background-position: center;
@@ -88,7 +105,6 @@
       color: #ffffff;
     }
 
-    /* Overlay for readability */
     .profile::before {
       content: "";
       position: absolute;
@@ -175,7 +191,6 @@
   <div class="container">
     <div class="grid">
 
-      <!-- Profile Card -->
       <div class="card profile">
         <div>
           <div class="name">SITI AISYAH</div>
@@ -189,14 +204,12 @@
         </div>
       </div>
 
-      <!-- Location -->
       <div class="card location">
         <h2>Location</h2>
         <p>Universiti Malaysia Terengganu (UMT)</p>
         <p>Kuala Nerus</p>
       </div>
 
-      <!-- Academic Focus -->
       <div class="card tech">
         <h2>Academic Focus</h2>
         <p>Soil Science</p>
@@ -205,20 +218,20 @@
         <p>Laboratory Analysis</p>
       </div>
 
-      <!-- Case Study -->
       <div class="card case-study">
-        <h2>Case Study</h2>
-        <p><strong>Starch Gelatinization in Local Kuih</strong></p>
-        <p>Analyzing texture profiles of Kuih Lapis.</p>
+        <div>
+          <h2>Case Study</h2>
+          <p><strong>Starch Gelatinization in Local Kuih</strong></p>
+          <p>Analyzing texture profiles of Kuih Lapis.</p>
+        </div>
+        <a href="https://s80669-bit.github.io/focus-timer-app-/app.html" class="btn-timer" target="_blank">Try My Focus Timer App</a>
       </div>
 
-      <!-- Hobby -->
       <div class="card hobby">
         <h2>Hobby</h2>
         <p>Evening walks at Pantai UMT</p>
       </div>
 
-      <!-- Reflection -->
       <div class="card reflection">
         <h2>Why Food Tech Matters in Malaysia</h2>
         <p>
@@ -227,7 +240,6 @@
         </p>
       </div>
 
-      <!-- Playlist -->
       <div class="card playlist">
         <h2>Study Playlist</h2>
         <iframe
@@ -245,3 +257,4 @@
   </div>
 </body>
 </html>
+
