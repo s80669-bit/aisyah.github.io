@@ -1,260 +1,229 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Siti Aisyah | Student Landing Page</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Timer - Scientific Precision</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #e3f2fd; /* Scientific Blue */
+            --card-bg: #ffffff;
+            --accent-blue: #2196f3;
+            --accent-dark: #1565c0;
+            --text-main: #2c3e50;
+            --btn-gray: #f5f5f5;
+            --success-green: #4caf50;
+        }
 
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: var(--bg-color);
+            font-family: 'JetBrains+Mono', monospace;
+            color: var(--text-main);
+        }
 
-  <style>
-    :root {
-      --bg: #f8f6f7;
-      --card-bg: #ffffff;
-      --text-primary: #1f2937;
-      --text-secondary: #6b7280;
-      --accent: #c0267e; /* Deep Pink Flower */
-      --border: #e5e7eb;
-      --radius: 16px;
-    }
+        .container {
+            text-align: center;
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(33, 150, 243, 0.15);
+            width: 400px;
+            border: 2px solid #bbdefb;
+        }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+        .lab-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
 
-    body {
-      font-family: "Inter", sans-serif;
-      background-color: var(--bg);
-      color: var(--text-primary);
-      line-height: 1.6;
-      padding: 24px;
-    }
+        .analyzing {
+            animation: pulse 1.5s infinite ease-in-out;
+        }
 
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      grid-auto-rows: minmax(120px, auto);
-      gap: 20px;
-    }
+        .timer-display {
+            font-size: 4rem;
+            font-weight: 700;
+            margin: 10px 0 25px 0;
+            color: var(--accent-dark);
+        }
 
-    .card {
-      position: relative;
-      background-color: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-      overflow: hidden;
-    }
+        .controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
 
-    /* Hover Effect */
-    .card:hover {
-      transform: scale(1.03);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-    }
+        button {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'JetBrains+Mono', monospace;
+            font-weight: 700;
+            font-size: 0.8rem;
+            transition: all 0.2s ease;
+            background-color: var(--btn-gray);
+            color: var(--text-main);
+        }
 
-    .card h2 {
-      font-size: 1.1rem;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
+        button:hover {
+            background-color: #eeeeee;
+            border-color: #ccc;
+        }
 
-    .card p {
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-    }
+        #startBtn {
+            background-color: var(--accent-blue);
+            color: white;
+            border: none;
+        }
 
-    /* Button Styling */
-    .btn-timer {
-      display: inline-block;
-      margin-top: 15px;
-      padding: 10px 18px;
-      background-color: var(--accent);
-      color: #ffffff;
-      text-decoration: none;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-align: center;
-      transition: background-color 0.3s ease, transform 0.2s ease;
-    }
+        #startBtn:hover {
+            background-color: var(--accent-dark);
+        }
 
-    .btn-timer:hover {
-      background-color: #a01d68;
-      transform: translateY(-2px);
-    }
+        /* App Link Button Style */
+        .app-link-container {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px dashed #bbdefb;
+        }
 
-    /* Card Sizes (Desktop) */
-    .profile {
-      grid-column: span 5;
-      grid-row: span 2;
-      background-image: url("bg.jpg");
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      color: #ffffff;
-    }
+        .btn-app {
+            display: inline-block;
+            background-color: var(--success-green);
+            color: white;
+            padding: 14px 24px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
 
-    .profile::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: rgba(192, 38, 126, 0.45);
-      border-radius: var(--radius);
-      z-index: 0;
-    }
+        .btn-app:hover {
+            background-color: #388e3c;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
 
-    .profile > * {
-      position: relative;
-      z-index: 1;
-    }
+        .btn-app:active {
+            transform: translateY(0);
+        }
 
-    .location {
-      grid-column: span 3;
-    }
-
-    .tech {
-      grid-column: span 4;
-    }
-
-    .case-study {
-      grid-column: span 4;
-    }
-
-    .hobby {
-      grid-column: span 3;
-    }
-
-    .reflection {
-      grid-column: span 3;
-    }
-
-    .playlist {
-      grid-column: span 12;
-    }
-
-    .profile .name {
-      font-size: 1.6rem;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .tagline {
-      font-style: italic;
-      font-size: 0.9rem;
-      margin-top: 4px;
-      color: #fce7f3;
-    }
-
-    .socials a {
-      display: inline-block;
-      margin-right: 12px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: #ffffff;
-      text-decoration: none;
-    }
-
-    .socials a:hover {
-      text-decoration: underline;
-    }
-
-    /* Mobile Layout */
-    @media (max-width: 768px) {
-      .grid {
-        grid-template-columns: 1fr;
-      }
-
-      .profile,
-      .location,
-      .tech,
-      .case-study,
-      .hobby,
-      .reflection,
-      .playlist {
-        grid-column: span 1;
-      }
-    }
-  </style>
+        .status-text {
+            margin-top: 15px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
-    <div class="grid">
 
-      <div class="card profile">
-        <div>
-          <div class="name">SITI AISYAH</div>
-          <p>Plant Science • Year 4</p>
-          <div class="tagline">“Health food, Happy life.”</div>
+    <div class="container">
+        <div id="icon" class="lab-icon">🧪</div>
+        <div id="timer" class="timer-display">15:00</div>
+        
+        <div class="controls">
+            <button id="startBtn">START ANALYSIS</button>
+            <button id="pauseBtn">PAUSE</button>
+            <button id="resetBtn">RESET</button>
         </div>
-        <div class="socials">
-          <a href="#" target="_blank">LinkedIn</a>
-          <a href="#" target="_blank">GitHub</a>
-          <a href="#" target="_blank">UMT Portal</a>
+
+        <div id="status" class="status-text">Ready for Sample</div>
+
+        <div class="app-link-container">
+            <a href="https://s80669-bit.github.io/focus-timer-app-/" class="btn-app" target="_blank">Try My Focus Timer App</a>
         </div>
-      </div>
-
-      <div class="card location">
-        <h2>Location</h2>
-        <p>Universiti Malaysia Terengganu (UMT)</p>
-        <p>Kuala Nerus</p>
-      </div>
-
-      <div class="card tech">
-        <h2>Academic Focus</h2>
-        <p>Soil Science</p>
-        <p>Microbiology</p>
-        <p>Excel</p>
-        <p>Laboratory Analysis</p>
-      </div>
-
-      <div class="card case-study">
-        <div>
-          <h2>Case Study</h2>
-          <p><strong>Starch Gelatinization in Local Kuih</strong></p>
-          <p>Analyzing texture profiles of Kuih Lapis.</p>
-        </div>
-        <a href="https://s80669-bit.github.io/focus-timer-app-/app.html" class="btn-timer" target="_blank">Try My Focus Timer App</a>
-      </div>
-
-      <div class="card hobby">
-        <h2>Hobby</h2>
-        <p>Evening walks at Pantai UMT</p>
-      </div>
-
-      <div class="card reflection">
-        <h2>Why Food Tech Matters in Malaysia</h2>
-        <p>
-          Sustainable food security is crucial for our future. By optimizing local
-          processing methods, we can reduce waste and improve nutrition.
-        </p>
-      </div>
-
-      <div class="card playlist">
-        <h2>Study Playlist</h2>
-        <iframe
-          style="border-radius:12px"
-          src="https://open.spotify.com/embed/track/0yXKYYBPxOuakAOshy1cah?utm_source=generator"
-          width="100%"
-          height="352"
-          frameborder="0"
-          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-          loading="lazy">
-        </iframe>
-      </div>
-
     </div>
-  </div>
+
+    <audio id="alarm">
+        <source src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        let timeLeft = 15 * 60;
+        let timerId = null;
+        let isRunning = false;
+
+        const iconEl = document.getElementById('icon');
+        const timerEl = document.getElementById('timer');
+        const statusEl = document.getElementById('status');
+        const startBtn = document.getElementById('startBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const alarm = document.getElementById('alarm');
+
+        function updateDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            timerEl.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function startTimer() {
+            if (isRunning) return;
+            
+            isRunning = true;
+            iconEl.innerText = "🔬";
+            iconEl.classList.add('analyzing');
+            statusEl.innerText = "Processing Sample...";
+            
+            timerId = setInterval(() => {
+                timeLeft--;
+                updateDisplay();
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerId);
+                    isRunning = false;
+                    iconEl.innerText = "✅";
+                    iconEl.classList.remove('analyzing');
+                    statusEl.innerText = "Analysis Complete";
+                    alarm.play();
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            clearInterval(timerId);
+            isRunning = false;
+            iconEl.classList.remove('analyzing');
+            statusEl.innerText = "Analysis Paused";
+        }
+
+        function resetTimer() {
+            clearInterval(timerId);
+            isRunning = false;
+            timeLeft = 15 * 60;
+            updateDisplay();
+            iconEl.innerText = "🧪";
+            iconEl.classList.remove('analyzing');
+            statusEl.innerText = "Ready for Sample";
+        }
+
+        startBtn.addEventListener('click', startTimer);
+        pauseBtn.addEventListener('click', pauseTimer);
+        resetBtn.addEventListener('click', resetTimer);
+
+        updateDisplay();
+    </script>
 </body>
 </html>
 
